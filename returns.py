@@ -5,7 +5,7 @@ import pandas as pd
 
 
 def compute_simple_returns(prices: pd.DataFrame) -> pd.DataFrame:
-    returns = prices.pct_change()
+    returns = prices.pct_change(fill_method=None)
     return returns.dropna(how="all")
 
 

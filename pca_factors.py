@@ -45,12 +45,14 @@ def select_number_of_factors(
     n_factors_fixed: int = 15,
     explained_variance_target: float = 0.55,
 ) -> int:
+    # Leave at least one cross-sectional direction for residual signals.
+    max_factors = max(1, len(eigenvalues) - 1)
     if mode == "fixed":
-        return min(n_factors_fixed, len(eigenvalues))
+        return min(n_factors_fixed, max_factors)
 
     if mode == "variance":
         cumulative = np.cumsum(eigenvalues) / np.sum(eigenvalues)
-        return int(np.searchsorted(cumulative, explained_variance_target) + 1)
+        return min(max_factors, int(np.searchsorted(cumulative, explained_variance_target) + 1))
 
     raise ValueError("mode must be 'fixed' or 'variance'")
 
