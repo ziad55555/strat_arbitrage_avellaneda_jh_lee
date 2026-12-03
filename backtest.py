@@ -148,8 +148,9 @@ def run_backtest(prices: pd.DataFrame, config: StrategyConfig) -> BacktestResult
         # PCA estimation
         pca_window = get_rolling_window(returns, end_idx=t_idx, lookback=config.pca_window)
         pca_window = filter_complete_assets(pca_window)
+        pca_window = pca_window.loc[:, pca_window.nunique() > 1]
 
-        if pca_window.shape[1] < config.min_assets:
+        if pca_window.shape[1] < max(config.min_assets, 2):
             new_states = pd.Series(0, index=all_assets, dtype=int)
             new_weights = pd.Series(0.0, index=all_assets, dtype=float)
 
